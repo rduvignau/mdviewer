@@ -1,4 +1,4 @@
-# Md Viewer · 0.9.5 beta
+# Md Viewer · 1.0.0
 
 A reading-focused Qt desktop application for Markdown, notebooks, and source code on KDE/Linux, inspired by Okular's
 Browse and Text Selection tools, with local GitHub-style Markdown rendering.
@@ -345,11 +345,9 @@ Open With registration. A full installation registers itself automatically.
   frames, and remote CSS are not supported.
 - Pages load from temporary files to avoid Qt's `setHtml()` 2 MB size limit.
 
-## Beta limits
+## Current limits
 
-This approximates GitHub styling rather than its complete rendering pipeline.
-GitHub-specific alerts, editing, tabs, and cross-document search
-are outside this beta. Uncommon heading punctuation/emoji anchors may differ.
+Heading anchors with uncommon punctuation or emoji can differ from GitHub.
 
 Positions use scroll coordinates. A major rewrite or an image that loads late can
 shift the exact restored passage. Input files are expected to be UTF-8.

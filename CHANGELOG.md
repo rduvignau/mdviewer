@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · 1.0
+## 1.0.0
 
 - Remember the Contents pane's width, dock side, visibility, and floating layout.
 - Export A4 PDFs with selectable, searchable text from **File → Export as PDF…**.

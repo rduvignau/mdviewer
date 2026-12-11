@@ -1,6 +1,6 @@
 # A quieter place to read Markdown
 
-Welcome to **Md Viewer**, version **0.9.5**, a Qt app with local GitHub-style rendering and native KDE controls.
+Welcome to **Md Viewer**, version **1.0.0**, a Qt app with local GitHub-style rendering and native KDE controls.
 Open a document with **Ctrl+O**, or drop a Markdown, CSV, TSV, or source file into the window.
 
 ## Move or select
@@ -85,7 +85,7 @@ for document in Path.home().glob("*.md"):
 - [x] Local Markdown rendering
 - [x] A hand tool for moving the document
 - [x] Text selection and copying
-- [ ] Your feedback on the first beta
+- [ ] Share feedback on the viewer
 
 ### Details and footnotes
 
@@ -101,15 +101,9 @@ Footnotes are supported too.[^reader]
 
 [^reader]: This is a viewer. The selection tool selects text; it does not edit your source file.
 
-## Beta 0.4
+## Try the reading tools
 
-This version focuses on reading. Mermaid diagrams and mathematical typesetting
-are not included yet. GitHub-style rendering is a close local approximation;
-it does not use GitHub's online rendering API.
-
----
-
-**Try it:** switch to the hand, drag this document, then switch to text selection
+Switch to Browse, drag this document, then switch to Text Selection
 and copy a paragraph.
 
 
