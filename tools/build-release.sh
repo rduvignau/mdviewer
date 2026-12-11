@@ -5,7 +5,7 @@ root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 commit=$(git -C "$root" rev-parse --verify --end-of-options "${1:-HEAD}^{commit}")
 version=$(git -C "$root" show "$commit:mdviewer/__init__.py" |
     sed -n 's/^__version__ = "\([^"]*\)"$/\1/p')
-if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][A-Za-z0-9.-]+)?$ ]]; then
+if [[ ! $version =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?([+-][A-Za-z0-9.-]+)?$ ]]; then
     printf 'Invalid release version in %s\n' "$commit" >&2
     exit 1
 fi
