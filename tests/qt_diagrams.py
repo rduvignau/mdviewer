@@ -35,7 +35,7 @@ A paragraph with readable text and an ordinary [link](https://example.com).
 
 A duplicate heading still has its own anchor.
 ''')
-fixture.write_text((Path(__file__).resolve().parents[1]/'DIAGRAMS.md').read_text() + '\n\n```mermaid\nthis is not a diagram\n```\n')
+fixture.write_text((Path(__file__).resolve().parents[1] / 'examples' / 'DIAGRAMS.md').read_text() + '\n\n```mermaid\nthis is not a diagram\n```\n')
 settings = QSettings(str(root / 'settings.ini'), QSettings.Format.IniFormat)
 settings.setValue('mode','select')
 settings.setValue('zoom',1.25)

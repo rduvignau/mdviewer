@@ -7,7 +7,7 @@
 2. Check the [changelog](CHANGELOG.md) and move the relevant entries from
    **Unreleased** into a dated release section.
 3. Set the same release version in `mdviewer/__init__.py`, `README.md`, and
-   `WELCOME.md`. Commit the updates and wait for the checks on `main` to pass.
+   `examples/WELCOME.md`. Commit the updates and wait for the checks on `main` to pass.
 4. Create an annotated tag such as `v1.0.0` on the tested commit. Push the tag to
    run the same checks against it. The workflow verifies the tag against the
    application's version.

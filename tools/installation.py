@@ -15,8 +15,7 @@ DESKTOP_ID = "local-markdown-viewer.desktop"
 MARKER = ".mdviewer-install"
 MARKER_TEXT = "Md Viewer managed installation\n"
 APPLICATION_FILES = (
-    "ALERTS.md", "CREDITS.md", "DIAGRAMS.md", "LICENSE", "MATH.md",
-    "NOTEBOOK.ipynb", "WELCOME.md", "requirements-lock.txt", "run.sh", "uninstall.sh",
+    "CREDITS.md", "LICENSE", "requirements-lock.txt", "run.sh", "uninstall.sh",
 )
 MIME_TYPES = (
     "text/markdown;text/x-markdown;text/plain;text/x-python;application/x-python;"
@@ -194,6 +193,7 @@ def install(root, applications, launchers):
             shutil.copy2(SOURCE / name, payload)
         shutil.copytree(SOURCE / "mdviewer", payload / "mdviewer",
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        shutil.copytree(SOURCE / "examples", payload / "examples")
         (payload / "tools").mkdir()
         shutil.copy2(__file__, payload / "tools")
         subprocess.run([sys._base_executable, "-m", "venv", "--system-site-packages",

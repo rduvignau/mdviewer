@@ -291,7 +291,7 @@ try:
     assert not js('!!window.documentCompromised')
     print('PASS: >2 MB document and blocked document scripts', flush=True)
 
-    open_and_wait(Path(__file__).resolve().parents[1] / 'WELCOME.md')
+    open_and_wait(Path(__file__).resolve().parents[1] / 'examples' / 'WELCOME.md')
     window.set_zoom(1)
     window.set_mode('hand')
     js('scrollTo(0,0)')

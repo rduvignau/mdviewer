@@ -22,6 +22,7 @@ from .viewport import DocumentView, ResizeCover, CANVAS_COLOR
 
 from . import __version__
 ZOOM_PRESETS = (.12, .25, .33, .50, .66, .75, 1., 1.25, 1.5, 2., 4.)
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
 from .renderer import (ASSETS, can_view_path, render_document,
                        DEFAULT_PAGE_WIDTH, MIN_PAGE_WIDTH, MAX_PAGE_WIDTH)
@@ -188,7 +189,7 @@ class ViewerWindow(QMainWindow):
         if initial_path:
             self.open_document(initial_path)
         else:
-            self.open_document(Path(__file__).parent.parent / "WELCOME.md", add_recent=False)
+            self.open_document(EXAMPLES / "WELCOME.md", add_recent=False)
 
     def icon(self, name, path):
         icon = QIcon.fromTheme(name)
@@ -419,11 +420,11 @@ class ViewerWindow(QMainWindow):
             self.icon("configure", '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>'))
         settings_menu.addAction(self.preferences_action)
         help_menu = self.menuBar().addMenu("&Help")
-        help_menu.addAction("Welcome and shortcuts", lambda: self.open_document(Path(__file__).parent.parent / "WELCOME.md", add_recent=False))
-        help_menu.addAction("Math examples", lambda: self.open_document(Path(__file__).parent.parent / "MATH.md", add_recent=False))
-        help_menu.addAction("Notebook examples", lambda: self.open_document(Path(__file__).parent.parent / "NOTEBOOK.ipynb", add_recent=False))
-        help_menu.addAction("Diagram examples", lambda: self.open_document(Path(__file__).parent.parent / "DIAGRAMS.md", add_recent=False))
-        help_menu.addAction("Alert examples", lambda: self.open_document(Path(__file__).parent.parent / "ALERTS.md", add_recent=False))
+        help_menu.addAction("Welcome and shortcuts", lambda: self.open_document(EXAMPLES / "WELCOME.md", add_recent=False))
+        help_menu.addAction("Math examples", lambda: self.open_document(EXAMPLES / "MATH.md", add_recent=False))
+        help_menu.addAction("Notebook examples", lambda: self.open_document(EXAMPLES / "NOTEBOOK.ipynb", add_recent=False))
+        help_menu.addAction("Diagram examples", lambda: self.open_document(EXAMPLES / "DIAGRAMS.md", add_recent=False))
+        help_menu.addAction("Alert examples", lambda: self.open_document(EXAMPLES / "ALERTS.md", add_recent=False))
         self.about_action = self.action("About Md Viewer", self.show_about)
         help_menu.addAction(self.about_action)
 

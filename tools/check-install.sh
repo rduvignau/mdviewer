@@ -25,6 +25,9 @@ launcher="$HOME/.local/bin/mdviewer"
 expected_version=${archive##*/}
 expected_version=${expected_version#mdviewer-}
 [[ $("$launcher" --version) == "${expected_version%.tar.gz}" ]]
+for example in WELCOME.md MATH.md DIAGRAMS.md ALERTS.md NOTEBOOK.ipynb; do
+    [[ -s "$XDG_DATA_HOME/mdviewer/current/examples/$example" ]]
+done
 [[ $(grep -c 'local-markdown-viewer.desktop' "$associations") == 1 ]]
 "$HOME/.local/bin/mdviewer-uninstall"
 [[ ! -e "$XDG_DATA_HOME/mdviewer" && ! -e "$desktop" && ! -L "$launcher" ]]

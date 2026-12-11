@@ -34,7 +34,7 @@ A paragraph with readable text and an ordinary [link](https://example.com).
 
 A duplicate heading still has its own anchor.
 ''')
-fixture.write_text((Path(__file__).resolve().parents[1] / 'MATH.md').read_text() + '\n\n$$' + '+'.join('x_{'+str(i)+'}' for i in range(90)) + '$$\n\n' + r'''
+fixture.write_text((Path(__file__).resolve().parents[1] / 'examples' / 'MATH.md').read_text() + '\n\n$$' + '+'.join('x_{'+str(i)+'}' for i in range(90)) + '$$\n\n' + r'''
 
 $$\href{javascript:alert(1)}{bad}$$
 

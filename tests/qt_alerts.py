@@ -20,7 +20,7 @@ root = Path(tempfile.mkdtemp(prefix='viewer-alerts-'))
 settings = QSettings(str(root/'settings.ini'), QSettings.Format.IniFormat)
 settings.setValue('theme', 'light')
 settings.setValue('mode', 'select')
-window = ViewerWindow(Path(__file__).resolve().parents[1]/'ALERTS.md', settings)
+window = ViewerWindow(Path(__file__).resolve().parents[1] / 'examples' / 'ALERTS.md', settings)
 window.resize(1250, 1000)
 window.show()
 

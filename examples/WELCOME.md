@@ -1,6 +1,6 @@
 # A quieter place to read Markdown
 
-Welcome to **Md Viewer**, version **1.0.0**, a Qt app with local GitHub-style rendering and native KDE controls.
+Welcome to **Md Viewer**, version **1.0.1**, a Qt app with local GitHub-style rendering and native KDE controls.
 Open a document with **Ctrl+O**, or drop a Markdown, CSV, TSV, or source file into the window.
 
 ## Move or select
