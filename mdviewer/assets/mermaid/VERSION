@@ -1,0 +1,3 @@
+12.4.1
+https://github.com/mermaid-js/mermaid
+Built for Chromium 87 with esbuild and core-js; see tools/mermaid.

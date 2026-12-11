@@ -1,0 +1,56 @@
+name: Regression checks and release build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu-qt5:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      QTWEBENGINE_DISABLE_SANDBOX: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install system Qt and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv python3-pyqt5.qtwebengine desktop-file-utils poppler-utils
+
+      - name: Set up locked Python dependencies
+        run: |
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/python -m pip install --ignore-installed -r requirements-lock.txt
+
+      - name: Run Python and Qt regression tests
+        run: ./tools/check.sh
+
+      - name: Check release tag
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(./run.sh --version)"
+
+      - name: Build and verify the source archive
+        run: |
+          tools/build-release.sh HEAD dist
+          tools/build-release.sh HEAD "$RUNNER_TEMP/rebuild"
+          archive="mdviewer-$(./run.sh --version).tar.gz"
+          cmp "dist/$archive" "$RUNNER_TEMP/rebuild/$archive"
+          (cd dist && sha256sum --check "$archive.sha256")
+          tools/check-install.sh "dist/$archive"
+
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: mdviewer-source
+          path: |
+            dist/mdviewer-*.tar.gz
+            dist/mdviewer-*.tar.gz.sha256
+          if-no-files-found: error
