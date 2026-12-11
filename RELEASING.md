@@ -38,8 +38,8 @@ the install lifecycle in a temporary home. Release publication is manual.
   large notebook is rendering.
 - A second save between the renderer reading the file and displaying the result
   can leave the preview on an older revision.
-- Qt 5.15 on Ubuntu/Kubuntu 24.04 is the release target. PySide6 remains
-  experimental after a startup crash on Qt 6.12.1 in the headless test.
+- CI targets Qt 5.15 on Ubuntu 24.04. The macOS setup uses the experimental
+  PySide6 runtime. See the [installation instructions](README.md#macos).
 
 Private test documents, local configuration, virtual environments, old
 snapshots, and generated release archives belong outside the tracked source.

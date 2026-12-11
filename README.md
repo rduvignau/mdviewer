@@ -1,6 +1,6 @@
-# Md Viewer · 1.0.1
+# Md Viewer · 1.1
 
-An offline document reader for KDE with GitHub-style rendering and reading tools inspired by Okular.
+An offline document reader with GitHub-style rendering and reading tools inspired by Okular.
 
 ## Capabilities
 
@@ -19,9 +19,12 @@ reading, or export the current preview to a searchable, selectable-text PDF.
 
 ## Install
 
-The supported setup is Ubuntu or Kubuntu 24.04 with system Qt 5.15 WebEngine.
+Tested on Kubuntu 24.04.4, Ubuntu 26.04.1, and macOS 26.6.2.
+
+### Ubuntu and Kubuntu
+
+The Linux installer uses system Qt 5 WebEngine.
 The `plasma-integration` package supplies native Qt styling on Plasma 5.
-The PySide6/Qt 6 runtime is experimental.
 
 From an unpacked release or checkout, run these commands as a regular user.
 
@@ -44,12 +47,40 @@ wheel directory. The installed viewer opens files offline and can run after the
 source directory is moved or removed. Close the viewer and rerun `./install.sh`
 from a newer release to upgrade.
 
-### Uninstall
+#### Uninstall
 
 Close the viewer, then run `~/.local/bin/mdviewer-uninstall`. You can also run
 `./uninstall.sh` from the source directory. Use the same home and XDG directories
 as for installation. Documents, viewer preferences, and other apps’ file
 associations are preserved.
+
+### macOS
+
+The macOS setup uses the experimental PySide6/Qt 6 runtime. It was tested on
+Apple Silicon with Python 3.14.8 and PySide6 6.12.1.
+
+Open Terminal and go to your checkout. The commands below assume it lives at
+`~/mdviewer` and that `python3` runs Python 3.14.
+
+```sh
+cd ~/mdviewer
+python3 -m venv .venv-qt6
+.venv-qt6/bin/python -m pip install -r requirements-qt6.txt 'PySide6==6.12.1'
+```
+
+The PySide6 pin installs the tested version and its matching Qt WebEngine
+package. Open the bundled Welcome document from the checkout directory.
+
+```sh
+MDVIEWER_QT_API=pyside6 .venv-qt6/bin/python -m mdviewer examples/WELCOME.md
+```
+
+To open your own document, replace `examples/WELCOME.md` with its path in
+quotes. Run the command from the checkout directory each time. Use this launcher
+with `.venv-qt6` because `./run.sh` expects an environment named `.venv`.
+
+Once the Welcome test works, simply ask your favorite agent to make it your
+default app for Markdown files.
 
 ## Reading tools
 

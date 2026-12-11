@@ -207,8 +207,11 @@ class DocumentView(QWidget):
         self.sent_serial = 0
         self.pending_scroll = None
         self._metrics = {}
-        from .qt import QApplication
-        QApplication.instance().installEventFilter(self)
+        # A Python filter on QApplication can crash while PySide wraps
+        # WebEngine's internal objects. Restrict wheel handling to the view.
+        web.installEventFilter(self)
+        for child in web.findChildren(QWidget, options=Qt.FindChildOption.FindDirectChildrenOnly):
+            child.installEventFilter(self)
         web.loadStarted.connect(self.reset_document)
         web.loadFinished.connect(lambda ok: self.viewport.document_loaded() if ok else None)
 
@@ -218,13 +221,17 @@ class DocumentView(QWidget):
             self.viewport.layout_moved()
 
     def eventFilter(self, watched, event):
-        if event.type() == QEvent.Type.Wheel and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-            if isinstance(watched, QWidget) and (watched is self.web or self.web.isAncestorOf(watched)):
-                delta = event.angleDelta().y()
-                if delta:
-                    self.zoom_requested.emit(1 if delta > 0 else -1)
-                    event.accept()
-                    return True
+        if watched is self.web and event.type() == QEvent.Type.ChildPolished:
+            # WebEngine can create its input widget after the view is initialized.
+            child = event.child()
+            if isinstance(child, QWidget):
+                child.installEventFilter(self)
+        elif event.type() == QEvent.Type.Wheel and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            delta = event.angleDelta().y()
+            if delta:
+                self.zoom_requested.emit(1 if delta > 0 else -1)
+                event.accept()
+                return True
         return super().eventFilter(watched, event)
 
     def reset_document(self):

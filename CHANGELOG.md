@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1 (2026-12-11)
+
+- Scope Ctrl+wheel zoom handling to the WebEngine view to avoid a startup
+  crash with PySide6 on macOS.
+- Document macOS setup alongside the Ubuntu and Kubuntu installation
+  instructions.
+
 ## 1.0.1
 
 - Streamline the project README and add five screenshots of the viewer.
