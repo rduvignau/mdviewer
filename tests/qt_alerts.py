@@ -40,15 +40,23 @@ def js(source):
     return values[0]
 
 
+def alerts_ready(theme, previous_url=''):
+    return (window.configured_url != previous_url
+            and window.configured_url == window.rendered_url
+            and js(f'!!window.reader && document.documentElement.dataset.theme==="{theme}"'
+                   ' && document.querySelectorAll(".markdown-alert").length===6'))
+
+
 try:
-    wait_for(lambda:js('!!window.reader && document.querySelectorAll(".markdown-alert").length===6'), 'alerts loaded')
+    wait_for(lambda: alerts_ready('light'), 'alerts loaded')
     expected = {'light':['rgb(9, 105, 218)', 'rgb(26, 127, 55)', 'rgb(130, 80, 223)', 'rgb(154, 103, 0)', 'rgb(209, 36, 47)'],
                 'dark':['rgb(68, 147, 248)', 'rgb(63, 185, 80)', 'rgb(171, 125, 248)', 'rgb(210, 153, 34)', 'rgb(248, 81, 73)']}
     for theme in ['light', 'dark']:
+        previous_url = window.configured_url
         window.set_theme(theme)
-        wait_for(lambda:js(f'!!window.reader && document.documentElement.dataset.theme==="{theme}" && document.querySelectorAll(".markdown-alert").length===6'), theme+' theme')
+        wait_for(lambda: alerts_ready(theme, previous_url), theme+' theme reload')
         colors=js('Array.from(document.querySelectorAll(".markdown-alert-title")).slice(0,5).map(e=>getComputedStyle(e).color)')
-        assert colors==expected[theme], colors
+        assert colors==expected[theme], (theme, colors)
         assert js('Array.from(document.querySelectorAll(".markdown-alert-title")).every(e=>getComputedStyle(e,"::before").webkitMaskImage.includes("data:image/svg+xml"))')
         assert js('Array.from(document.querySelectorAll(".markdown-alert")).every(e=>getComputedStyle(e).borderLeftWidth==="4px")')
         assert js('document.querySelectorAll(".katex").length')==1
