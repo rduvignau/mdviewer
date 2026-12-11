@@ -2,6 +2,9 @@ import base64
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+from pygments.lexers import find_lexer_class_by_name
+from pygments.util import ClassNotFound
 from mdviewer.notebook import image_url
 from mdviewer.renderer import render_document, can_view_path
 from notebook_fixture import notebook, code, rich, PNG, SVG
@@ -28,6 +31,23 @@ class NotebookTests(unittest.TestCase):
         self.assertEqual(len(doc.headings),3)
         self.assertEqual(doc.info['Saved outputs'],'5')
         self.assertTrue(can_view_path(Path('UPPER.IPYNB')))
+
+    def test_notebook_uses_builtin_lexer_when_ipython_plugin_is_unavailable(self):
+        def find_builtin_lexer(alias):
+            if alias == 'ipython3':
+                raise ClassNotFound(alias)
+            return find_lexer_class_by_name(alias)
+
+        value = notebook()
+        value['cells'] = [code('print("Hello")')]
+        with patch('mdviewer.notebook.find_lexer_class_by_name', side_effect=find_builtin_lexer):
+            for name in ('python', ''):
+                with self.subTest(language_name=name):
+                    value['metadata'] = {'language_info': {'pygments_lexer': 'ipython3', 'name': name}}
+                    doc = render(value)
+                    self.assertIn('<code class="language-python"><span class="nb">print</span>',
+                                  body(doc))
+                    self.assertEqual(doc.info['Code language'], 'python')
 
     def test_duplicate_headings_and_footnotes_across_cells(self):
         n=notebook();n['cells']=[{'cell_type':'markdown','source':'# Same\n\nFootnote[^1].\n\n[^1]: Note.'} for _ in range(2)]

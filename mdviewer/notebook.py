@@ -9,6 +9,9 @@ import re
 from urllib.parse import unquote, quote
 import xml.etree.ElementTree as ET
 
+from pygments.lexers import find_lexer_class_by_name
+from pygments.util import ClassNotFound
+
 from .renderer import (render_markdown_fragment, clean_html, highlight_code, _render_page)
 
 
@@ -193,6 +196,21 @@ def _output(output, used, doc_id):
     return '<p class="nb-output-unavailable">No saved static preview for this output.</p>', ''
 
 
+def _code_language(language_info, kernel):
+    aliases = tuple(filter(None, (text(language_info.get('pygments_lexer')).strip(),
+                                  text(language_info.get('name')).strip(),
+                                  text(kernel.get('language')).strip()))) or ('python',)
+    if aliases[0].lower() in {'ipython', 'ipython3'}:
+        aliases += ('python',)
+    for alias in aliases:
+        try:
+            find_lexer_class_by_name(alias)
+        except ClassNotFound:
+            continue
+        return alias
+    return aliases[0]
+
+
 def render_notebook(source, path, theme='light', **options):
     try:
         notebook = json.loads(source)
@@ -205,7 +223,7 @@ def render_notebook(source, path, theme='light', **options):
     language_info, kernel = metadata.get('language_info', {}), metadata.get('kernelspec', {})
     language_info = language_info if isinstance(language_info, dict) else {}
     kernel = kernel if isinstance(kernel, dict) else {}
-    language = text(language_info.get('pygments_lexer')) or text(language_info.get('name')) or text(kernel.get('language')) or 'python'
+    language = _code_language(language_info, kernel)
     parts, headings, words, used = [], [], [], set()
     counts = {'code': 0, 'markdown': 0, 'raw': 0}
     output_count = 0
