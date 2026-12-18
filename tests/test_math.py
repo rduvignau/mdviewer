@@ -49,3 +49,25 @@ $$
         self.assertIn('x^2</div>', article('> \\[\n> x^2\n> \\]\n').replace('\n', ''))
         self.assertNotIn('class="math ', article(r'No closing \(x'))
         self.assertNotIn('class="math ', article('\\[\nno closing'))
+
+    def test_square_brackets_in_prose(self):
+        html = article(r'''We set \[ r(n)=\min_{\rm lex}\{x\in\{0,1\}^n:K^{B_n}(x)\ge n\}. \] It exists.
+
+\[x^2\] and \[y^2\]
+
+Plain [brackets], a [link](https://example.com), and `\[z^2\]`.
+''')
+        self.assertIn(r'<span class="math inline">r(n)=\min_{\rm lex}\{x\in\{0,1\}^n:K^{B_n}(x)\ge n\}.</span> It exists.', html)
+        self.assertIn('<span class="math inline">x^2</span> and <span class="math inline">y^2</span>', html)
+        self.assertIn(r'<code>\[z^2\]</code>', html)
+        self.assertIn('Plain [brackets], a <a href="https://example.com">link</a>', html)
+
+    def test_square_bracket_block_without_blank_lines(self):
+        html = article(r'''For \(n\ge1\) set
+\[
+ r(n)=\min_{\rm lex}\{x\in\{0,1\}^n:K^{B_n}(x)\ge n\}.
+\]
+It exists by counting.
+''')
+        self.assertIn(' set</p>\n<div class="math block">', html)
+        self.assertIn('</div>\n<p>It exists by counting.</p>', html)

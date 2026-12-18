@@ -24,10 +24,12 @@ def math_plugin(md):
 
     def inline_brackets(state, silent):
         start = state.pos
-        if not state.src.startswith(r"\(", start):
+        opener = state.src[start:start + 2]
+        if opener not in (r"\(", r"\["):
             return False
-        end = _bracket_end(state.src, r"\)", start + 2)
-        if end < 0 or end >= state.posMax:
+        closer = r"\)" if opener == r"\(" else r"\]"
+        end = _bracket_end(state.src, closer, start + 2)
+        if end < 0 or end + 2 > state.posMax:
             return False
         if not silent:
             token = state.push("math_inline", "math", 0)
@@ -49,21 +51,24 @@ def math_plugin(md):
             line_start = start + 2 if line == start_line else state.bMarks[line] + state.tShift[line]
             text = state.src[line_start:end]
             close = _bracket_end(text, r"\]", 0)
-            if close >= 0 and not text[close + 2:].strip():
-                if silent:
-                    return True
-                token = state.push("math_block", "math", 0)
-                token.block = True
-                token.map = [start_line, line + 1]
-                # getLines removes quote/list prefixes adjusted by parent rules.
-                content = state.getLines(start_line, line + 1, state.blkIndent, False).strip()
-                token.content = content[2:-2].strip()
-                state.line = line + 1
+            if close < 0:
+                continue
+            if text[close + 2:].strip():
+                return False
+            if silent:
                 return True
+            token = state.push("math_block", "math", 0)
+            token.block = True
+            token.map = [start_line, line + 1]
+            # getLines removes quote/list prefixes adjusted by parent rules.
+            content = state.getLines(start_line, line + 1, state.blkIndent, False).strip()
+            token.content = content[2:-2].strip()
+            state.line = line + 1
+            return True
         return False
 
     md.inline.ruler.before("escape", "math_brackets", inline_brackets)
-    md.block.ruler.before("fence", "math_brackets", block_brackets)
+    md.block.ruler.before("fence", "math_brackets", block_brackets, {"alt": ["paragraph"]})
 
     def inline_rule(self, tokens, idx, options, env):
         content = tokens[idx].content.strip()
